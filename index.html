@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Profesional: Optimización de Línea de Producción</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET Y ESTILOS BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f8; /* Fondo gris azulado muy claro */
+            color: #334e68; /* Texto azul grisáceo oscuro */
+            overflow: hidden; /* Evita scroll manual para efecto presentación */
+        }
+
+        /* --- PALETA DE COLORES --- */
+        :root {
+            --primary-color: #102a43; /* Azul muy oscuro para títulos */
+            --secondary-color: #243b53; /* Azul medio para textos */
+            --accent-color: #38bec9; /* Teal brillante para resaltar */
+            --highlight-color: #fce8e6; /* Fondo rojo pálido para hallazgos clave */
+            --highlight-text: #d93025; /* Rojo para texto resaltado */
+            --background-card: #ffffff; /* Blanco para tarjetas */
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .presentation-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* --- ESTILOS DIAPOSITIVA (SLIDE) --- */
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none; /* Ocultas por defecto */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            background-color: transparent;
+            opacity: 0;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            transform: translateY(20px); /* Efecto de entrada */
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- DIAPOSITIVA DE TÍTULO ESPECIAL --- */
+        .slide-title {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            justify-content: center;
+        }
+
+        .slide-title h1 {
+            color: var(--accent-color);
+            font-weight: 700;
+            letter-spacing: -1px;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .slide-title h2 {
+            color: #ffffff;
+            font-weight: 300;
+            font-size: 1.8rem;
+            opacity: 0.9;
+        }
+
+        /* --- TARJETA DE CONTENIDO (CARD) --- */
+        .content-card {
+            background-color: var(--background-card);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- ESTILOS DE TEXTO PROFESIONAL --- */
+        h1 {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: var(--secondary-color);
+            font-weight: 400;
+            margin-bottom: 25px;
+            text-align: center;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 5px;
+            width: 100%;
+            text-align: left;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            line-height: 1.7;
+            margin-bottom: 15px;
+            text-align: center;
+            max-width: 750px;
+        }
+
+        /* --- LISTAS ESTILIZADAS --- */
+        ul {
+            font-size: 1.05rem;
+            color: var(--secondary-color);
+            line-height: 1.8;
+            max-width: 750px;
+            width: 100%;
+            text-align: left;
+            margin-bottom: 20px;
+            list-style: none; /* Quitamos viñetas por defecto */
+        }
+
+        ul li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        ul li::before {
+            content: "→"; /* Usamos flecha como viñeta */
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        ul li strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* --- IMÁGENES DE DIAPOSITIVA --- */
+        .slide-image {
+            max-height: 50vh; /* Altura máxima controlada */
+            width: auto;
+            max-width: 100%;
+            object-fit: contain; /* Mantiene proporción sin recortar */
+            margin-top: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 5px;
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        /* --- DESTACADOS (KEY FINDINGS) --- */
+        .key-finding {
+            font-size: 1.3rem;
+            color: var(--highlight-text);
+            font-weight: 600;
+            background-color: var(--highlight-color);
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            width: 100%;
+            text-align: center;
+            box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.06);
+        }
+
+        /* --- CONTROLES DE NAVEGACIÓN (BOTONES) --- */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            background-color: #ffffff;
+            color: var(--primary-color);
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        button:disabled {
+            background-color: #f0f4f8;
+            color: #94a3b8;
+            border-color: #e2e8f0;
+            cursor: not-allowed;
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        /* --- BARRA DE PROGRESO --- */
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 6px;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+            z-index: 90;
+        }
+
+        /* --- DISEÑO DE IMPACTO (GRID) --- */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .impact-card {
+            padding: 25px;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .impact-card h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .impact-card-short {
+            background-color: rgba(56, 190, 201, 0.05); /* Teal muy tenue */
+            border-color: rgba(56, 190, 201, 0.2);
+        }
+
+        .impact-card-long {
+            background-color: rgba(16, 42, 67, 0.05); /* Azul muy tenue */
+            border-color: rgba(16, 42, 67, 0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+
+    <div class="slide slide-title active">
+        <h1>INFORME ESTRATÉGICO DE MEJORA</h1>
+        <h2>Optimización Integral de Línea de Producción de Bicicletas</h2>
+        <p style="color: white; opacity: 0.8; margin-top: 20px;">Estudio estadístico de causas y alternativas.</p>
+    </div>
+
+    <div class="slide">
+        <div class="content-card">
+            <h1>Contexto y Desafío</h1>
+            <h2>Diagnóstico Inicial</h2>
+            <p>La línea de producción está experimentando una cantidad inaceptable de defectos que comprometen la calidad final y la eficiencia operativa.</p>
+            <p style="font-size: 1.2rem; margin-top: 10px;"><strong>Base de Datos:</strong> Se registraron <strong>215 errores</strong> en una semana de trabajo.</p>
+            <div style="margin-top: 30px;">
+                <h2 style="margin-bottom: 10px;">Objetivo del Análisis</h2>
+                <p>Identificar y priorizar las áreas de mejora estratégicas para maximizar la productividad y eliminar errores.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content-card">
+            <h1>Análisis de Pareto</h1>
+            <h2>Priorización Estadística</h2>
+            <p>El diagrama de Pareto nos permite separar los "pocos vitales" (los problemas graves) de los "muchos triviales".</p>
+            <img src="image_5.png" alt="Diagrama de Pareto Corporativo" class="slide-image">
+            <p style="font-size: 0.95rem; margin-top: 15px; color: var(--secondary-color);">*La línea naranja acumulada indica la intervención crítica.</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content-card">
+            <h1>Hallazgo Crítico: Soldadura</h1>
+            <h2>Frecuencia Absoluta de Fallas</h2>
+            <p>Al hacer zoom en la frecuencia absoluta, el impacto de una sola categoría es abrumador.</p>
+            <img src="image_6.png" alt="Frecuencia Detallada de Defectos" class="slide-image">
+            <p class="key-finding">La Soldadura representa 161 de los 215 casos: El enemigo público de la línea.</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content-card">
+            <h1>Hallazgos Estratégicos</h1>
+            <h2>Conclusiones del Análisis de Datos</h2>
+            <p>De las 10 categorías de errores identificadas:</p>
+            <ul>
+                <li><strong>El Punto de Apalancamiento:</strong> El proceso de <strong>Soldadura</strong> es responsable de aproximadamente el **~75%** de todas las fallas en la línea.</li>
+                <li><strong>Muchos Triviales:</strong> Los 9 tipos de defectos restantes (Corte, Pintura, Insumos, etc.) son problemas menores en volumen que pueden abordarse en una segunda etapa.</li>
+            </ul>
+            <p class="key-finding">Atacar el ~75% de los problemas soluciona las tres cuartas partes del retraso operativo.</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content-card">
+            <h1>Propuestas de Intervención</h1>
+            <h2>Plan de Acción Basado en Datos</h2>
+            <p>Intervenciones estratégicas alineadas con los hallazgos:</p>
+            <ul>
+                <li><strong>Control de Calidad QC:</strong> Implementar inspecciones rigurosas *justo después de la soldadura* y en cada etapa.</li>
+                <li><strong>Capacitación al Personal:</strong> Entrenamiento técnico adicional centrado en tareas críticas (soldadura, corte).</li>
+                <li><strong>Optimización de Suministros:</strong> Revisión exhaustiva de proveedores para garantizar materiales de calidad.</li>
+                <li><strong>Automatización:</strong> Evaluar la automatización de la soldadura por su volumen masivo de fallas.</li>
+                <li><strong>Mejoras de Diseño:</strong> Colaborar para desarrollar productos más fáciles de ajustar y ensamblar.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content-card">
+            <h1>Impacto y Retorno</h1>
+            <h2>Resultados Esperados</h2>
+            <div class="impact-grid">
+                <div class="impact-card impact-card-short">
+                    <h3>Corto Plazo</h3>
+                    <p style="text-align: left;">Reducción inmediata de retrabajos visibles. Flujo de producción más regular.</p>
+                </div>
+                <div class="impact-card impact-card-long">
+                    <h3>Largo Plazo</h3>
+                    <p style="text-align: left;">Mayor productividad operativa, reducción significativa de costos, aumento de satisfacción del cliente y posición competitiva reforzada en el mercado.</p>
+                </div>
+            </div>
+            <p style="margin-top: 30px; font-weight: 600; color: var(--accent-color);">¡Invertir en calidad es invertir en rentabilidad!</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="controls">
+    <button id="prevBtn" onclick="changeSlide(-1)" disabled>← Anterior</button>
+    <button id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+</div>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressBar = document.getElementById('progressBar');
+
+    function changeSlide(direction) {
+        // Quitamos la clase activa de la diapositiva actual
+        slides[currentSlide].classList.remove('active');
+
+        // Calculamos la nueva diapositiva asegurando que no se salga de los límites
+        currentSlide += direction;
+
+        // Mostramos la nueva diapositiva activa
+        slides[currentSlide].classList.add('active');
+
+        // Actualizamos los controles y el progreso
+        updateControls();
+        updateProgress();
+    }
+
+    function updateControls() {
+        // Desactivamos Anterior si estamos en la primera
+        prevBtn.disabled = currentSlide === 0;
+
+        // Desactivamos Siguiente si estamos en la última
+        nextBtn.disabled = currentSlide === slides.length - 1;
+    }
+
+    function updateProgress() {
+        // Calculamos el porcentaje de progreso
+        const percentage = (currentSlide / (slides.length - 1)) * 100;
+        // Aplicamos el ancho a la barra
+        progressBar.style.width = percentage + '%';
+    }
+
+    // Navegación con teclado (Flechas)
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'ArrowRight' && currentSlide < slides.length - 1) {
+            changeSlide(1);
+        } else if (event.key === 'ArrowLeft' && currentSlide > 0) {
+            changeSlide(-1);
+        }
+    });
+
+</script>
+
+</body>
+</html>
